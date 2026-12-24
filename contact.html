@@ -269,9 +269,11 @@ header nav a{transition:color .22s ease}
 <div class="phone"><small>咨询电话</small><a href="tel:18814772880">188 1477 2880</a></div>
 <a class="partner-link" href="about.html#partners">了解团队与合作方式 →</a>
 <dialog aria-label="微信名片"><button type="button" aria-label="关闭名片">×</button><img src="wechat.jpg?v=aa729c461a7a" alt="顺遂的微信名片"><a href="wechat.jpg?v=aa729c461a7a" download="半山会微信.jpg">保存微信名片 ↓</a></dialog></section><form><label>称呼<input name="who" autocomplete="name" required maxlength="40"></label><label>公司或项目<input name="company" required maxlength="80"></label><label>意向服务<select name="service"><option>暂不确定</option><option>AI 落地诊断</option><option>单场景 AI 落地</option><option>全公司 AI 落地</option><option>合作洽谈</option></select></label><label>需求场景<select name="scene"><option>暂不确定</option><option>跨境电商运营</option><option>供应链与库存</option><option>产品开发与上新</option><option>销售、订单与财务</option><option>企业协同与流程</option><option>经营数据与决策</option><option>内容营销与投放</option></select></label><label>业务问题<textarea name="issue" rows="4" placeholder="例如，每周要花半天核对三个平台的库存。" required></textarea></label><p>信息仅在本页生成，不会自动发送。</p><button class="cta">生成咨询信息 →</button><div id="result" hidden><textarea aria-label="咨询信息" readonly rows="7"></textarea><button class="cta" type="button">复制咨询信息</button><p role="status"></p></div></form></div></main><footer><span>杭州向量共生科技有限公司</span><a href="tel:18814772880">188 1477 2880</a></footer><script>
-if(new URLSearchParams(location.search).get('partner')==='mwdc'){
+const partnerKey=new URLSearchParams(location.search).get('partner')
+const partnerName=partnerKey==='mwdc'?'铭文鼎成':partnerKey==='danyuan'?'丹元智能':''
+if(partnerName){
  const issue=document.querySelector('form [name="issue"]')
- if(issue&&!issue.value)issue.value='想咨询半山会与铭文鼎成的合作项目。我们的需求是'
+ if(issue&&!issue.value)issue.value='想咨询半山会与'+partnerName+'的合作项目。我们的需求是'
 }
 </script><script>
 const menu=document.querySelector('.menu'),nav=document.querySelector('nav')
