@@ -373,6 +373,90 @@ header nav a{transition:color .22s ease}
  header:not(.interactive) nav a{font-size:14px;min-height:44px;border:0;padding:6px 0}
  header:not(.interactive) nav a:before{display:none}
 }
+</style><style>/* Inner pages. Keep the cover and its carousel independent. */
+body:not(.index){
+ --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+ --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+ --gutter:clamp(28px,4.2vw,68px);
+ --gap:clamp(32px,3.5vw,54px);
+ --rule:1px solid var(--line);
+ font:400 clamp(1rem,1.14vw,1.125rem)/1.85 var(--sans);
+ letter-spacing:.012em;line-break:strict;
+}
+body:not(.index) main{padding-block:clamp(34px,4vw,64px) clamp(56px,6vw,96px)}
+body:not(.index) header{padding-inline:var(--pad)}
+body:not(.index) nav{letter-spacing:.035em}
+main p{line-height:1.85;letter-spacing:.015em;text-wrap:pretty}
+main h1,main h2,main h3{font-family:var(--serif);letter-spacing:.02em;font-weight:600;text-wrap:balance;line-break:strict}
+main .lead{margin:0}
+main .lead h1,.partner main h1{font-size:clamp(2rem,3.3vw,3.25rem);line-height:1.32;margin:14px 0}
+main .lead p{font-size:clamp(1rem,1.18vw,1.125rem);max-width:35em;text-wrap:pretty;margin:0}
+main small,.lead small,.filter-head{font:500 .875rem/1.6 var(--sans);letter-spacing:.065em}
+.lead small{font-family:"Helvetica Neue",Arial,var(--sans);letter-spacing:.115em}
+main .lead small:before{width:26px}
+main .opening{display:grid;grid-template-columns: .92fr 1.08fr;align-items:center;gap:var(--gutter);margin-bottom:var(--gap)}
+.section-photo{display:block;overflow:hidden;isolation:isolate;position:relative;background:#e8e3d7;aspect-ratio:2.45;width:100%;min-width:0}
+.section-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+main .cta{font:500 1rem/1.5 var(--sans);letter-spacing:.045em}
+main .note{font-size:.875rem;line-height:1.7}
+main .library .archive h2{font:600 clamp(1.23rem,1.62vw,1.56rem)/1.52 var(--serif);letter-spacing:.016em;text-wrap:pretty;margin:5px 0 0}
+.library .archive small{font-size:.875rem;letter-spacing:.055em}
+.library .archive .detail-body{max-width:45em}
+.library .archive .detail-body p{margin-top:0;margin-bottom:14px}
+.library .archive .detail-body b{font:600 1rem/1.6 var(--sans);margin:18px 0 6px}
+.library .archive .chain{font-size:.9375rem;letter-spacing:.02em}
+.archive .actions a{display:inline-flex;align-items:center;min-height:44px;line-height:1.5;font-size:.94rem}
+.library .archive details[open] summary h2{color:var(--gold)}
+@media(max-width:850px){
+ body:not(.index){--gap:26px;font-size:1rem}
+ body:not(.index) main{padding-block:26px 48px}
+ body:not(.index) footer{font-size:.8rem;letter-spacing:.01em}
+ main .opening{display:flex;flex-direction:column;align-items:stretch;gap:18px}
+ main .lead h1,.partner main h1{font-size:clamp(1.625rem,7vw,2.375rem);margin:10px 0;line-height:1.38}
+ main .lead p,main p{line-height:1.78}
+ main small,.lead small,.filter-head,.library .archive small{font-size:.8125rem}
+ .section-photo{aspect-ratio:2.55;max-height:210px}
+ .library .archive .detail-body p{font-size:1rem;letter-spacing:.006em}
+ main .library .archive h2{font-size:clamp(1.125rem,4.9vw,1.375rem);line-height:1.55;letter-spacing:.01em}
+ main .library .archive article:first-child{padding-top:0}
+ .library .archive summary:after{width:15px;height:15px;right:3px}
+ .archive .actions{gap:4px 18px}
+}
+@media(max-width:360px){
+ body:not(.index) footer{font-size:.75rem}
+ main .lead h1{font-size:1.55rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes photo-in{from{opacity:.74;transform:scale(1.025)}to{opacity:1;transform:none}}
+ .section-photo img{animation:photo-in 750ms var(--glide) both}
+}
+
+.process main{display:grid;grid-template-columns: .92fr 1.08fr;gap:clamp(46px,6.6vw,100px);align-items:start}
+.roadmap{position:sticky;top:32px}
+.roadmap .section-photo{margin-top:28px;aspect-ratio:1.18;max-height:54vh}
+.stages{position:relative;padding-left:52px}
+.stages:before{content:"";position:absolute;left:15px;top:12px;bottom:90px;border-left:1px solid #c6bca8}
+.stages article{padding:0 0 28px;position:relative;border:0}
+.stages article+article{border-top:var(--rule);padding-top:28px}
+.stages small{position:absolute;left:-52px;background:#faf8f2;font:italic 1.24rem/1.85 Georgia,serif;text-align:center;width:32px;letter-spacing:0}
+.stages h2{font-size:clamp(1.4rem,1.82vw,1.75rem);margin:0}
+.stages b{font:500 .98rem/1.68 var(--sans);display:block;margin-top:12px}
+.stages b span{color:var(--gold);margin-right:1em}
+.stages .cta{margin-top:2px}
+@media(max-height:670px){.roadmap{position:static}}
+@media(max-width:850px){
+ .process main{display:block}
+ .roadmap{position:static}
+ .roadmap .section-photo{margin:18px 0 26px;aspect-ratio:2.1}
+ .roadmap img{object-position:center 46%}
+ .stages{padding-left:40px}
+ .stages small{left:-42px;font-size:1.08rem}
+ .stages:before{left:13px}
+ .stages article{padding-bottom:22px}
+ .stages article+article{padding-top:22px}
+ .stages p{margin-top:6px}
+ .stages b span{display:block;margin-bottom:2px}
+}
 </style></head>
 <body class="process"><header><a class="logo" href="index.html" aria-label="半山会首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 144" width="550" height="144" role="img" aria-label="半山会 · BANSHAN CLUB" class="brand-mark">
   <g fill="currentColor">
@@ -461,4 +545,4 @@ window.addEventListener('pagehide',()=>toggle(false))
 })()
 
 </script>
-<main><div class="lead"><small>04　/　PROCESS</small><h1>从一次试点到团队日常</h1><p>每个阶段都留下可以核对的结果，帮助团队决定下一步。</p></div><div class="story"><aside></aside><div><article><small>STEP　01</small><h2>梳理现状</h2><p>拿一笔最近的订单或一份周报，和实际经办人一起走一遍流程。记录每次交接、重复录入和等待的时间。</p><b>阶段产出　现状流程图与问题清单</b></article><article><small>STEP　02</small><h2>选定试点</h2><p>比较问题出现的频率、处理成本和可用数据。选一个负责人明确、能量化的环节，约定验收标准。</p><b>阶段产出　试点范围与衡量指标</b></article><article><small>STEP　03</small><h2>接入并试用</h2><p>接入一组真实业务数据，先让系统生成建议，由负责人确认。把缺字段、退回和异常情况一起测完。</p><b>阶段产出　试用流程与异常记录</b></article><article><small>STEP　04</small><h2>复盘与推广</h2><p>用相同口径对比试用前后的用时和差错，决定继续调整还是推广。把操作方法交给业务负责人。</p><b>阶段产出　效果对照表与操作手册</b></article><a class="cta" href="contact.html">讨论试点计划<svg class="arrow" width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9h23m-8-8 8 8-8 8"/></svg></a></div></div></main><footer><span>杭州向量共生科技有限公司</span><a href="tel:18814772880">188 1477 2880</a></footer></body></html>
+<main><div class="roadmap"><div class="lead"><small>04　/　PROCESS</small><h1>从一次试点到团队日常</h1><p>用一笔真实业务做试点，分四步验证效果，再决定是否推广。</p></div><picture class="section-photo"><source media="(max-width: 640px)" srcset="section-process-sm.jpg?v=2fea9596c52d"><img src="section-process.jpg?v=79ee600ab00d" alt="" decoding="async" onerror="this.hidden=true"></picture></div><div class="stages"><article><small>01</small><h2>梳理现状</h2><p>拿一笔最近的订单或一份周报，和实际经办人一起走一遍流程。记录每次交接、重复录入和等待的时间。</p><b><span>阶段产出</span>现状流程图与问题清单</b></article><article><small>02</small><h2>选定试点</h2><p>比较问题出现的频率、处理成本和可用数据。选一个负责人明确、能量化的环节，约定验收标准。</p><b><span>阶段产出</span>试点范围与衡量指标</b></article><article><small>03</small><h2>接入并试用</h2><p>接入一组真实业务数据，先让系统生成建议，由负责人确认。把缺字段、退回和异常情况一起测完。</p><b><span>阶段产出</span>试用流程与异常记录</b></article><article><small>04</small><h2>复盘与推广</h2><p>用相同口径对比试用前后的用时和差错，决定继续调整还是推广。把操作方法交给业务负责人。</p><b><span>阶段产出</span>效果对照表与操作手册</b></article><a class="cta" href="contact.html">讨论试点计划<svg class="arrow" width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9h23m-8-8 8 8-8 8"/></svg></a></div></main><footer><span>杭州向量共生科技有限公司</span><a href="tel:18814772880">188 1477 2880</a></footer></body></html>

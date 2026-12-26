@@ -121,12 +121,4 @@ if(rail){
  else window.addEventListener('resize',()=>position())
  layoutIndex()
 }
-for(const detail of document.querySelectorAll('details')){
- const label=detail.querySelector('summary')
- if(document.body.classList.contains('cases')){
-  const update=()=>label.textContent=detail.open?'收起摘要':'查看摘要'
-  detail.addEventListener('toggle',update)
-  update()
- }
-}
 })()

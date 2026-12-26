@@ -432,6 +432,91 @@ header nav a{transition:color .22s ease}
  .city:target li:nth-child(2){animation-delay:45ms}
  .city:target li:nth-child(3){animation-delay:90ms}
 }
+</style><style>/* Inner pages. Keep the cover and its carousel independent. */
+body:not(.index){
+ --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+ --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+ --gutter:clamp(28px,4.2vw,68px);
+ --gap:clamp(32px,3.5vw,54px);
+ --rule:1px solid var(--line);
+ font:400 clamp(1rem,1.14vw,1.125rem)/1.85 var(--sans);
+ letter-spacing:.012em;line-break:strict;
+}
+body:not(.index) main{padding-block:clamp(34px,4vw,64px) clamp(56px,6vw,96px)}
+body:not(.index) header{padding-inline:var(--pad)}
+body:not(.index) nav{letter-spacing:.035em}
+main p{line-height:1.85;letter-spacing:.015em;text-wrap:pretty}
+main h1,main h2,main h3{font-family:var(--serif);letter-spacing:.02em;font-weight:600;text-wrap:balance;line-break:strict}
+main .lead{margin:0}
+main .lead h1,.partner main h1{font-size:clamp(2rem,3.3vw,3.25rem);line-height:1.32;margin:14px 0}
+main .lead p{font-size:clamp(1rem,1.18vw,1.125rem);max-width:35em;text-wrap:pretty;margin:0}
+main small,.lead small,.filter-head{font:500 .875rem/1.6 var(--sans);letter-spacing:.065em}
+.lead small{font-family:"Helvetica Neue",Arial,var(--sans);letter-spacing:.115em}
+main .lead small:before{width:26px}
+main .opening{display:grid;grid-template-columns: .92fr 1.08fr;align-items:center;gap:var(--gutter);margin-bottom:var(--gap)}
+.section-photo{display:block;overflow:hidden;isolation:isolate;position:relative;background:#e8e3d7;aspect-ratio:2.45;width:100%;min-width:0}
+.section-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+main .cta{font:500 1rem/1.5 var(--sans);letter-spacing:.045em}
+main .note{font-size:.875rem;line-height:1.7}
+main .library .archive h2{font:600 clamp(1.23rem,1.62vw,1.56rem)/1.52 var(--serif);letter-spacing:.016em;text-wrap:pretty;margin:5px 0 0}
+.library .archive small{font-size:.875rem;letter-spacing:.055em}
+.library .archive .detail-body{max-width:45em}
+.library .archive .detail-body p{margin-top:0;margin-bottom:14px}
+.library .archive .detail-body b{font:600 1rem/1.6 var(--sans);margin:18px 0 6px}
+.library .archive .chain{font-size:.9375rem;letter-spacing:.02em}
+.archive .actions a{display:inline-flex;align-items:center;min-height:44px;line-height:1.5;font-size:.94rem}
+.library .archive details[open] summary h2{color:var(--gold)}
+@media(max-width:850px){
+ body:not(.index){--gap:26px;font-size:1rem}
+ body:not(.index) main{padding-block:26px 48px}
+ body:not(.index) footer{font-size:.8rem;letter-spacing:.01em}
+ main .opening{display:flex;flex-direction:column;align-items:stretch;gap:18px}
+ main .lead h1,.partner main h1{font-size:clamp(1.625rem,7vw,2.375rem);margin:10px 0;line-height:1.38}
+ main .lead p,main p{line-height:1.78}
+ main small,.lead small,.filter-head,.library .archive small{font-size:.8125rem}
+ .section-photo{aspect-ratio:2.55;max-height:210px}
+ .library .archive .detail-body p{font-size:1rem;letter-spacing:.006em}
+ main .library .archive h2{font-size:clamp(1.125rem,4.9vw,1.375rem);line-height:1.55;letter-spacing:.01em}
+ main .library .archive article:first-child{padding-top:0}
+ .library .archive summary:after{width:15px;height:15px;right:3px}
+ .archive .actions{gap:4px 18px}
+}
+@media(max-width:360px){
+ body:not(.index) footer{font-size:.75rem}
+ main .lead h1{font-size:1.55rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes photo-in{from{opacity:.74;transform:scale(1.025)}to{opacity:1;transform:none}}
+ .section-photo img{animation:photo-in 750ms var(--glide) both}
+}
+
+.company-intro{grid-template-columns:1fr .95fr;gap:var(--gutter)}
+.company-intro .lead h1{font-size:clamp(1.85rem,3.05vw,2.85rem)}
+.company-intro h1 span{display:inline-block}
+.company-intro .lead p{font-size:clamp(1rem,1.14vw,1.1rem)}
+.company-intro .lead p+p{margin-top:12px}
+.company-intro .section-photo{height:100%;aspect-ratio:auto;min-height:320px}
+.team-links{margin-top:18px;gap:22px}
+.team-links a{display:inline-flex;align-items:center;min-height:44px}
+.company-intro .quick{gap:2px 22px;margin-top:18px;border-top:var(--rule);padding-top:8px}
+.quick a:first-child{font-weight:400}
+.quick a:last-child{font-weight:600}
+.about .team>p{max-width:46em}
+.about .roles p,.about .profile p{font-size:1rem}
+#network .profile{grid-template-columns:minmax(200px,.55fr) 1.45fr;gap:var(--gutter)}
+#network .profile .jump{align-items:center;gap:4px 24px;margin-top:10px}
+#network .profile .jump a,.quick a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:850px){
+ .company-intro{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+ .company-intro .lead h1{font-size:clamp(1.4rem,6.95vw,2rem)}
+ .company-intro .quick{display:flex;gap:0 18px}
+ .company-intro .section-photo{min-height:0;height:auto;aspect-ratio:2.12}
+ #network .profile{grid-template-columns:1fr;gap:12px}
+ .company-intro .quick a{font-size:.94rem}
+}
+@media(max-width:450px){
+ .company-intro .quick{display:grid;grid-template-columns:1fr 1fr}
+}
 </style></head>
 <body class="about"><header><a class="logo" href="index.html" aria-label="半山会首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 144" width="550" height="144" role="img" aria-label="半山会 · BANSHAN CLUB" class="brand-mark">
   <g fill="currentColor">
@@ -521,16 +606,17 @@ window.addEventListener('pagehide',()=>toggle(false))
 
 </script>
 <main>
-<div class="company-intro"><div class="lead"><small>05　/　ABOUT</small><h1>杭州向量共生科技有限公司</h1>
-<p>我们运营半山会，为企业提供 AI 落地诊断、业务系统搭建和团队培训。我们和一线员工一起梳理工作流程，找出最值得先改的一步。</p>
-<p>从跨境电商的库存核对，到服装企业的打样跟单，再到达人合作的寄样管理，我们把分散在表格和聊天记录里的信息串起来，让团队能追踪进度、及时处理异常。</p>
-<div class="jump quick"><a href="#city-partner">城市伙伴合作 ↓</a><a href="#network">战略合作方</a><a href="cases.html">浏览交付案例 ↗</a><a href="services.html">了解服务方案 ↗</a></div></div><div class="ridge" aria-hidden="true"></div></div>
-<section class="team"><small>01　/　TEAM</small><h2>关于团队</h2><p>我们按项目需要组织协作，由企业的业务负责人参与关键决策，一线使用者参与试用和验收。</p>
+<div class="company-intro"><div class="lead"><small>05　/　ABOUT</small><h1><span>杭州向量共生</span><span>科技有限公司</span></h1>
+<p>半山会由杭州向量共生科技有限公司运营。我们和一线员工一起梳理工作流程，为企业提供 AI 落地诊断、业务系统搭建和团队培训。</p>
+<p>从库存核对、打样跟单到达人寄样，我们把分散在表格和聊天记录里的信息串起来，让团队能追踪进度、及时处理异常。</p>
+<div class="jump quick"><a href="#team">关于团队</a><a href="#network">战略合作方</a><a href="#partners">合作方式</a><a href="#city-partner">城市伙伴合作</a></div></div><picture class="section-photo"><source media="(max-width: 640px)" srcset="section-about-sm.jpg?v=bdd885910251"><img src="section-about.jpg?v=ec426cb43674" alt="" decoding="async" onerror="this.hidden=true"></picture></div>
+<section class="team" id="team"><small>01　/　TEAM</small><h2>关于团队</h2><p>我们按项目需要组织协作，由企业的业务负责人参与关键决策，一线使用者参与试用和验收。</p>
 <div class="roles">
 <div><h3>业务顾问</h3><p>跟着经办人走一遍真实订单，记录等待、返工和重复录入的环节，确定试点范围与衡量标准。</p></div>
 <div><h3>技术与实施</h3><p>连接现有业务系统和飞书，搭建数据表、自动化流程与 AI 工具，逐项测试异常情况和人工复核环节。</p></div>
 <div><h3>培训与交付</h3><p>带着使用者完成实际任务，对照试点前后的记录评估效果，整理操作手册并交接给内部负责人。</p></div>
-</div></section>
+</div>
+<div class="jump team-links"><a href="cases.html">浏览交付案例</a><a href="services.html">了解服务方案</a></div></section>
 <section class="team" id="network" aria-labelledby="strategic"><small>02　/　STRATEGIC PARTNERS</small><h2 id="strategic">战略合作方</h2>
 <div class="profile">
 <a href="mwdc.html"><img src="mwdc-logo.png?v=3eda6ea8cf61" width="1000" height="320" loading="lazy" alt="铭文鼎成科技介绍"></a>

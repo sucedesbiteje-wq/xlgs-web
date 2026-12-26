@@ -373,6 +373,72 @@ header nav a{transition:color .22s ease}
  header:not(.interactive) nav a{font-size:14px;min-height:44px;border:0;padding:6px 0}
  header:not(.interactive) nav a:before{display:none}
 }
+</style><style>/* Inner pages. Keep the cover and its carousel independent. */
+body:not(.index){
+ --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+ --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+ --gutter:clamp(28px,4.2vw,68px);
+ --gap:clamp(32px,3.5vw,54px);
+ --rule:1px solid var(--line);
+ font:400 clamp(1rem,1.14vw,1.125rem)/1.85 var(--sans);
+ letter-spacing:.012em;line-break:strict;
+}
+body:not(.index) main{padding-block:clamp(34px,4vw,64px) clamp(56px,6vw,96px)}
+body:not(.index) header{padding-inline:var(--pad)}
+body:not(.index) nav{letter-spacing:.035em}
+main p{line-height:1.85;letter-spacing:.015em;text-wrap:pretty}
+main h1,main h2,main h3{font-family:var(--serif);letter-spacing:.02em;font-weight:600;text-wrap:balance;line-break:strict}
+main .lead{margin:0}
+main .lead h1,.partner main h1{font-size:clamp(2rem,3.3vw,3.25rem);line-height:1.32;margin:14px 0}
+main .lead p{font-size:clamp(1rem,1.18vw,1.125rem);max-width:35em;text-wrap:pretty;margin:0}
+main small,.lead small,.filter-head{font:500 .875rem/1.6 var(--sans);letter-spacing:.065em}
+.lead small{font-family:"Helvetica Neue",Arial,var(--sans);letter-spacing:.115em}
+main .lead small:before{width:26px}
+main .opening{display:grid;grid-template-columns: .92fr 1.08fr;align-items:center;gap:var(--gutter);margin-bottom:var(--gap)}
+.section-photo{display:block;overflow:hidden;isolation:isolate;position:relative;background:#e8e3d7;aspect-ratio:2.45;width:100%;min-width:0}
+.section-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+main .cta{font:500 1rem/1.5 var(--sans);letter-spacing:.045em}
+main .note{font-size:.875rem;line-height:1.7}
+main .library .archive h2{font:600 clamp(1.23rem,1.62vw,1.56rem)/1.52 var(--serif);letter-spacing:.016em;text-wrap:pretty;margin:5px 0 0}
+.library .archive small{font-size:.875rem;letter-spacing:.055em}
+.library .archive .detail-body{max-width:45em}
+.library .archive .detail-body p{margin-top:0;margin-bottom:14px}
+.library .archive .detail-body b{font:600 1rem/1.6 var(--sans);margin:18px 0 6px}
+.library .archive .chain{font-size:.9375rem;letter-spacing:.02em}
+.archive .actions a{display:inline-flex;align-items:center;min-height:44px;line-height:1.5;font-size:.94rem}
+.library .archive details[open] summary h2{color:var(--gold)}
+@media(max-width:850px){
+ body:not(.index){--gap:26px;font-size:1rem}
+ body:not(.index) main{padding-block:26px 48px}
+ body:not(.index) footer{font-size:.8rem;letter-spacing:.01em}
+ main .opening{display:flex;flex-direction:column;align-items:stretch;gap:18px}
+ main .lead h1,.partner main h1{font-size:clamp(1.625rem,7vw,2.375rem);margin:10px 0;line-height:1.38}
+ main .lead p,main p{line-height:1.78}
+ main small,.lead small,.filter-head,.library .archive small{font-size:.8125rem}
+ .section-photo{aspect-ratio:2.55;max-height:210px}
+ .library .archive .detail-body p{font-size:1rem;letter-spacing:.006em}
+ main .library .archive h2{font-size:clamp(1.125rem,4.9vw,1.375rem);line-height:1.55;letter-spacing:.01em}
+ main .library .archive article:first-child{padding-top:0}
+ .library .archive summary:after{width:15px;height:15px;right:3px}
+ .archive .actions{gap:4px 18px}
+}
+@media(max-width:360px){
+ body:not(.index) footer{font-size:.75rem}
+ main .lead h1{font-size:1.55rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes photo-in{from{opacity:.74;transform:scale(1.025)}to{opacity:1;transform:none}}
+ .section-photo img{animation:photo-in 750ms var(--glide) both}
+}
+
+.scenarios .opening{grid-template-columns:1fr 1.08fr}
+.scenarios .section-photo{aspect-ratio:2.6}
+.questions .detail-body{padding-bottom:18px}
+.scenarios .questions summary{padding-block:21px}
+@media(max-width:850px){
+ .scenarios .opening{margin-bottom:10px}
+ .scenarios .questions summary{padding-block:18px}
+}
 </style></head>
 <body class="scenarios"><header><a class="logo" href="index.html" aria-label="半山会首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 144" width="550" height="144" role="img" aria-label="半山会 · BANSHAN CLUB" class="brand-mark">
   <g fill="currentColor">
@@ -461,7 +527,7 @@ window.addEventListener('pagehide',()=>toggle(false))
 })()
 
 </script>
-<main><div class="lead"><small>02　/　SCENARIOS</small><h1>你的业务卡在哪一步？</h1><p>从一个具体问题开始，查看试点建议、衡量指标和相关案例。</p></div><div class="library"><aside class="filters topic" aria-label="业务场景筛选">
+<main><div class="opening"><div class="lead"><small>02　/　SCENARIOS</small><h1>你的业务卡在哪一步？</h1><p>选择业务分类，展开问题，查看试点建议、衡量指标和相关案例。</p></div><picture class="section-photo"><source media="(max-width: 640px)" srcset="section-scenarios-sm.jpg?v=d7d5d777c6a4"><img src="section-scenarios.jpg?v=91fdcddba101" alt="" decoding="async" onerror="this.hidden=true"></picture></div><div class="library"><aside class="filters topic" aria-label="业务场景筛选">
 <div class="filter-head"><span>业务场景</span><output aria-live="polite">20 个问题</output>
 <button type="button" class="expand-index" aria-expanded="false" aria-controls="subjects" hidden>展开分类</button></div>
 <div class="subjects" id="subjects" role="group" aria-label="业务场景"><button aria-pressed="true" data-count="20">全部</button><button aria-pressed="false" data-count="3">跨境电商运营</button><button aria-pressed="false" data-count="3">供应链与库存</button><button aria-pressed="false" data-count="3">产品开发与上新</button><button aria-pressed="false" data-count="2">销售、订单与财务</button><button aria-pressed="false" data-count="3">企业协同与流程</button><button aria-pressed="false" data-count="2">经营数据与决策</button><button aria-pressed="false" data-count="4">内容营销与投放</button><i aria-hidden="true"></i></div></aside><div class="archive questions"><article id="problem-1" data-cat="跨境电商运营"><details><summary><small>01　/　跨境电商运营</small><h2>销量涨了，利润为什么反而降了？</h2></summary><div class="detail-body"><p>各平台的广告费、退款和销售额分开统计，运营很难快速定位利润变化。</p><b>建议先试</b><p>选取一个店铺，按商品编码匹配订单、广告与退款，形成每日利润变化表，标出需要核对的商品。</p><p class="chain">观察指标　日报整理用时、异常定位时间</p><div class="actions"><a href="cases.html#case-2">案例 · 跨境家居的多平台业务管理 ↗</a><a href="contact.html?scene=1&amp;problem=1">咨询这个问题 →</a></div></div></details></article><article id="problem-8" data-cat="跨境电商运营"><details><summary><small>02　/　跨境电商运营</small><h2>亚马逊和沃尔玛同时上新，采购、仓储和财务如何同步？</h2></summary><div class="detail-body"><p>沙发、床垫等家居商品从新品开发进入采购后，仓库难以及时掌握进度，财务收到报销记录时又要回头核实业务。</p><b>建议先试</b><p>选一款同时在两个平台上架的商品，按商品编码汇总首单采购、入库和可售量。出现数量差异时，回查对应的采购批次。</p><p class="chain">观察指标　跨平台库存差异、核对用时</p><div class="actions"><a href="cases.html#case-2">案例 · 跨境家居的多平台业务管理 ↗</a><a href="contact.html?scene=1&amp;problem=8">咨询这个问题 →</a></div></div></details></article><article id="problem-16" data-cat="跨境电商运营"><details><summary><small>03　/　跨境电商运营</small><h2>刀身钢材、手柄、包装都不同，怎样让报价和打样对得上？</h2></summary><div class="detail-body"><p>一份刀具询价包含材质、硬度、尺寸、表面处理和包装等多项要求。采购跟进、客户回复、样品验货分开记录，容易漏掉规格变化。</p><b>建议先试</b><p>用同一张规格单记录钢材、手柄、包装与图纸版本。报价和送样时沿用该版本，质检不通过时回填差异和复检结果。</p><p class="chain">观察指标　规格错漏次数、首次验样通过率</p><div class="actions"><a href="cases.html#case-10">案例 · 外贸刀具跨境电商管理 ↗</a><a href="contact.html?scene=1&amp;problem=16">咨询这个问题 →</a></div></div></details></article><article id="problem-2" data-cat="供应链与库存"><details><summary><small>04　/　供应链与库存</small><h2>货已经装柜，算不算在途？</h2></summary><div class="detail-body"><p>装柜未开船的货和已发运的货混在一起，采购容易高估可用库存。</p><b>建议先试</b><p>将待装、待发和已开船分开记录，结合实际船期和仓库库存生成补货建议，交给采购确认。</p><p class="chain">观察指标　库存差异率、补货复核用时</p><div class="actions"><a href="cases.html#case-3">案例 · 智能家居出海与库存管理 ↗</a><a href="contact.html?scene=2&amp;problem=2">咨询这个问题 →</a></div></div></details></article><article id="problem-9" data-cat="供应链与库存"><details><summary><small>05　/　供应链与库存</small><h2>供应商还有货，海外仓却快缺货了，应该先看哪组数据？</h2></summary><div class="detail-body"><p>供应商库存、海上运输和海外仓可售库存处于不同阶段。只看总量，运营很难决定哪一批货需要优先安排出运。</p><b>建议先试</b><p>选一个海外仓，把可售库存、已开船数量和供应商备货量分列。按日销量估算售罄日，与预计到港日比较，列出需优先出运的商品。</p><p class="chain">观察指标　缺货天数、紧急发运次数</p><div class="actions"><a href="cases.html#case-3">案例 · 智能家居出海与库存管理 ↗</a><a href="contact.html?scene=2&amp;problem=9">咨询这个问题 →</a></div></div></details></article><article id="problem-11" data-cat="供应链与库存"><details><summary><small>06　/　供应链与库存</small><h2>从询价到海外派送，货代团队怎样找到卡住的环节？</h2></summary><div class="detail-body"><p>各起运地的运价分散，销售跟进商机后，操作人员还要接手订舱、拖车、报关和目的港派送。出现延误时，很难快速找到经办人。</p><b>建议先试</b><p>先用一条航线记录订舱、报关、开船和清关的计划与实际时间。任一节点延期时，列出受影响的货单和跟进人。</p><p class="chain">观察指标　节点逾期数、异常响应时间</p><div class="actions"><a href="cases.html#case-5">案例 · 国际物流与海运业务管理 ↗</a><a href="contact.html?scene=2&amp;problem=11">咨询这个问题 →</a></div></div></details></article><article id="problem-3" data-cat="产品开发与上新"><details><summary><small>07　/　产品开发与上新</small><h2>一件样衣改了版，谁还在用旧表？</h2></summary><div class="detail-body"><p>设计、版房、采购和商品团队各有一张表，款号和样衣状态难以保持一致。</p><b>建议先试</b><p>按款号统一样衣记录，设计和采购分别查看自己需要的字段。定款结果更新时，通知负责下一步的人。</p><p class="chain">观察指标　重复录入次数、逾期节点数</p><div class="actions"><a href="cases.html#case-4">案例 · 广州外贸服装 OEM 全流程管理 ↗</a><a href="contact.html?scene=3&amp;problem=3">咨询这个问题 →</a></div></div></details></article><article id="problem-13" data-cat="产品开发与上新"><details><summary><small>08　/　产品开发与上新</small><h2>新品进度怎么看，主图上线后又怎样评估效果？</h2></summary><div class="detail-body"><p>淘宝和抖音的主图、详情图需求同时涌入，设计排期容易冲突。新品还要经过工厂筛选、配方测试和包装设计，负责人很难看清整体进度。</p><b>建议先试</b><p>选一批新品，把设计工单挂到对应的上新任务。记录主图版本和上线日期，七天后在同一流量来源下对比点击率。</p><p class="chain">观察指标　设计按期交付率、主图点击率</p><div class="actions"><a href="cases.html#case-7">案例 · 美妆电商设计与新品开发 ↗</a><a href="contact.html?scene=3&amp;problem=13">咨询这个问题 →</a></div></div></details></article><article id="problem-19" data-cat="产品开发与上新"><details><summary><small>09　/　产品开发与上新</small><h2>样品改了几轮，最终依据哪一版投产？</h2></summary><div class="detail-body"><p>新品创意、设计检索意见和确样照片分散在不同设备中。半成品与成品多次打样后，生产人员很难确认最终版本，版权申请进度也需要反复询问。</p><b>建议先试</b><p>选一个正在打样的新品，逐轮保存图纸、实拍图和修改意见。将最终确认版本绑定生产单，单独标注版权申请进度。</p><p class="chain">观察指标　确样资料查找用时、错版投产次数</p><div class="actions"><a href="cases.html#case-13">案例 · 新品开发与项目进度管理 ↗</a><a href="contact.html?scene=3&amp;problem=19">咨询这个问题 →</a></div></div></details></article><article id="problem-4" data-cat="销售、订单与财务"><details><summary><small>10　/　销售、订单与财务</small><h2>客户催报价，成本还要等几个人核对？</h2></summary><div class="detail-body"><p>面料、工费和出货记录分散，销售反复向采购和财务询价。</p><b>建议先试</b><p>先选一类订单，关联最新采购价、用量和历史报价。缺项主动提示，财务复核后再对外报价。</p><p class="chain">观察指标　报价等待时间、返工次数</p><div class="actions"><a href="cases.html#case-10">案例 · 外贸刀具跨境电商管理 ↗</a><a href="contact.html?scene=4&amp;problem=4">咨询这个问题 →</a></div></div></details></article><article id="problem-12" data-cat="销售、订单与财务"><details><summary><small>11　/　销售、订单与财务</small><h2>一笔出口销售，怎样对上采购单和合同收款节点？</h2></summary><div class="detail-body"><p>企业出口机械、化工和农产品等多类商品。销售和采购各自记单，财务难以判断一笔到账款对应哪份合同、还有多少应收款。</p><b>建议先试</b><p>从一笔分期收款订单开始，关联采购单和合同约定的收款日。每次到账后更新未收金额，按到期日生成催收清单。</p><p class="chain">观察指标　未匹配回款笔数、逾期应收金额</p><div class="actions"><a href="cases.html#case-6">案例 · 外贸销售与采购一体化 ↗</a><a href="contact.html?scene=4&amp;problem=12">咨询这个问题 →</a></div></div></details></article><article id="problem-5" data-cat="企业协同与流程"><details><summary><small>12　/　企业协同与流程</small><h2>订单转到下一部门，谁来接手？</h2></summary><div class="detail-body"><p>群消息里有变更，任务表里却没更新，负责人很难跟踪进度。</p><b>建议先试</b><p>从质检到出货选一段流程，明确交接条件。检验通过后生成出货任务，未通过则退回返修并安排复检。</p><p class="chain">观察指标　超时任务数、交接遗漏数</p><div class="actions"><a href="cases.html#case-4">案例 · 广州外贸服装 OEM 全流程管理 ↗</a><a href="contact.html?scene=5&amp;problem=5">咨询这个问题 →</a></div></div></details></article><article id="problem-10" data-cat="企业协同与流程"><details><summary><small>13　/　企业协同与流程</small><h2>样衣确认后，跟单人员怎样追踪大货交期？</h2></summary><div class="detail-body"><p>一家面向日本市场的广州服装代工厂，样品、报价、采购和生产分属不同团队。客户问起交期，跟单人员要分别找人确认。</p><b>建议先试</b><p>选一张大货订单，从确样日期倒排采购、生产、检品和出货时间。每个环节记录实际完成日，逾期时通知跟单员。</p><p class="chain">观察指标　交期变更次数、按时出货率</p><div class="actions"><a href="cases.html#case-4">案例 · 广州外贸服装 OEM 全流程管理 ↗</a><a href="contact.html?scene=5&amp;problem=10">咨询这个问题 →</a></div></div></details></article><article id="problem-20" data-cat="企业协同与流程"><details><summary><small>14　/　企业协同与流程</small><h2>店长、客服、仓库如何按各自岗位考核并反馈异议？</h2></summary><div class="detail-body"><p>店长关注成交目标与推广回报，客服关注满意度和响应时间，仓库关注及时发货率。员工需要看清评分依据，合同经办人也需要查到审批进度。</p><b>建议先试</b><p>选客服和仓库两个岗位，分别明确响应时间与发货及时率的计算规则。试跑一次结果通知和异议反馈，记录每次复核的依据。</p><p class="chain">观察指标　结果送达率、异议处理时长</p><div class="actions"><a href="cases.html#case-14">案例 · 员工绩效考核与合同管理 ↗</a><a href="contact.html?scene=5&amp;problem=20">咨询这个问题 →</a></div></div></details></article><article id="problem-6" data-cat="经营数据与决策"><details><summary><small>15　/　经营数据与决策</small><h2>周会上，为什么各部门的数字对不上？</h2></summary><div class="detail-body"><p>销售按下单时间统计，财务按回款时间统计，同一张报表出现多种口径。</p><b>建议先试</b><p>分别定义订单额、出货额与回款额，标记来源和更新时间，允许负责人从看板追溯到原单。</p><p class="chain">观察指标　报表准备时间、未核清差异数</p><div class="actions"><a href="cases.html#case-6">案例 · 外贸销售与采购一体化 ↗</a><a href="contact.html?scene=6&amp;problem=6">咨询这个问题 →</a></div></div></details></article><article id="problem-18" data-cat="经营数据与决策"><details><summary><small>16　/　经营数据与决策</small><h2>一笔样品费怎样从采购申请追到银行流水？</h2></summary><div class="detail-body"><p>亚马逊运营团队把采购、审批、拨款和支付分开记账。财务要跨多个账户逐笔匹配单据，管理者也难以对照个人任务和部门目标。</p><b>建议先试</b><p>从一个店铺的样品采购开始，用申请单号串起审批、支付和流水。先核对未匹配款项，再把已确认的支出归到对应团队项目。</p><p class="chain">观察指标　月末对账用时、未归属费用笔数</p><div class="actions"><a href="cases.html#case-12">案例 · 亚马逊电商财务与目标管理 ↗</a><a href="contact.html?scene=6&amp;problem=18">咨询这个问题 →</a></div></div></details></article><article id="problem-7" data-cat="内容营销与投放"><details><summary><small>17　/　内容营销与投放</small><h2>样品寄出后，谁负责跟进签收、返样和内容发布？</h2></summary><div class="detail-body"><p>商务人员把达人资料分散在微信、表格和备忘录里。交接时，需要重新查快递，还要逐条找回视频和直播数据。</p><b>建议先试</b><p>用一批寄出的样品做跟踪表，每件样品关联达人、签收时间和负责人。到约定日期还未发布或退样时，提醒对应商务。</p><p class="chain">观察指标　样品去向不明的件数、按期发布率</p><div class="actions"><a href="cases.html#case-1">案例 · 达人建联与寄样管理 ↗</a><a href="contact.html?scene=7&amp;problem=7">咨询这个问题 →</a></div></div></details></article><article id="problem-14" data-cat="内容营销与投放"><details><summary><small>18　/　内容营销与投放</small><h2>同一款商品要适配多个平台，图片和视频怎样批量制作？</h2></summary><div class="detail-body"><p>商品在不同平台上架时，主图尺寸、视频时长和语言要求各不相同。集中上新时，逐个改版既耗时，也难保持风格一致。</p><b>建议先试</b><p>选一个主推款，整理两个平台的尺寸和文案要求。让 AI 按同一份产品资料生成场景图初稿，由设计师核对外观和文字后再发布。</p><p class="chain">观察指标　单款制作工时、首轮审核通过率</p><div class="actions"><a href="cases.html#case-8">案例 · 电商 AI 视觉内容生产 ↗</a><a href="contact.html?scene=7&amp;problem=14">咨询这个问题 →</a></div></div></details></article><article id="problem-15" data-cat="内容营销与投放"><details><summary><small>19　/　内容营销与投放</small><h2>达人收到样品后，商务和投手怎样接力跟进？</h2></summary><div class="detail-body"><p>商务要追踪寄样、签收和内容进度，投手则要判断哪条视频值得继续投入。两边各自看表，难以把合作记录、素材和预算对应起来。</p><b>建议先试</b><p>选择一批寄样合作，按达人和视频关联千川计划。统一统计周期，对比每条素材的消耗、成交额和目标回报，再决定是否追加预算。</p><p class="chain">观察指标　寄样到发布用时、投放回报率</p><div class="actions"><a href="cases.html#case-9">案例 · 商务 BD、达人合作与千川投流 ↗</a><a href="contact.html?scene=7&amp;problem=15">咨询这个问题 →</a></div></div></details></article><article id="problem-17" data-cat="内容营销与投放"><details><summary><small>20　/　内容营销与投放</small><h2>哪篇种草内容值得再投一次？</h2></summary><div class="detail-body"><p>达人寄样、排期和发文进度散在群聊里，优质素材保存在个人电脑。团队复盘时，很难把每篇内容的表现与 DOU+ 花费对应起来。</p><b>建议先试</b><p>选一次种草活动，为每篇作品保留发布时间、自然流量和 DOU+ 花费。对照投放前后的互动变化，把值得复用的选题归档。</p><p class="chain">观察指标　单次互动成本、素材复用次数</p><div class="actions"><a href="cases.html#case-11">案例 · 新媒体种草内容与投流管理 ↗</a><a href="contact.html?scene=7&amp;problem=17">咨询这个问题 →</a></div></div></details></article></div></div></main><footer><span>杭州向量共生科技有限公司</span><a href="tel:18814772880">188 1477 2880</a></footer><script>
@@ -587,14 +653,6 @@ if(rail){
  if(window.ResizeObserver)new ResizeObserver(()=>position()).observe(rail)
  else window.addEventListener('resize',()=>position())
  layoutIndex()
-}
-for(const detail of document.querySelectorAll('details')){
- const label=detail.querySelector('summary')
- if(document.body.classList.contains('cases')){
-  const update=()=>label.textContent=detail.open?'收起摘要':'查看摘要'
-  detail.addEventListener('toggle',update)
-  update()
- }
 }
 })()
 

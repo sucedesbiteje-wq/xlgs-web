@@ -407,6 +407,79 @@ header nav a{transition:color .22s ease}
 .partner .jump{gap:14px 22px}
 .partner .jump .cta{width:100%}
 }
+</style><style>/* Inner pages. Keep the cover and its carousel independent. */
+body:not(.index){
+ --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+ --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+ --gutter:clamp(28px,4.2vw,68px);
+ --gap:clamp(32px,3.5vw,54px);
+ --rule:1px solid var(--line);
+ font:400 clamp(1rem,1.14vw,1.125rem)/1.85 var(--sans);
+ letter-spacing:.012em;line-break:strict;
+}
+body:not(.index) main{padding-block:clamp(34px,4vw,64px) clamp(56px,6vw,96px)}
+body:not(.index) header{padding-inline:var(--pad)}
+body:not(.index) nav{letter-spacing:.035em}
+main p{line-height:1.85;letter-spacing:.015em;text-wrap:pretty}
+main h1,main h2,main h3{font-family:var(--serif);letter-spacing:.02em;font-weight:600;text-wrap:balance;line-break:strict}
+main .lead{margin:0}
+main .lead h1,.partner main h1{font-size:clamp(2rem,3.3vw,3.25rem);line-height:1.32;margin:14px 0}
+main .lead p{font-size:clamp(1rem,1.18vw,1.125rem);max-width:35em;text-wrap:pretty;margin:0}
+main small,.lead small,.filter-head{font:500 .875rem/1.6 var(--sans);letter-spacing:.065em}
+.lead small{font-family:"Helvetica Neue",Arial,var(--sans);letter-spacing:.115em}
+main .lead small:before{width:26px}
+main .opening{display:grid;grid-template-columns: .92fr 1.08fr;align-items:center;gap:var(--gutter);margin-bottom:var(--gap)}
+.section-photo{display:block;overflow:hidden;isolation:isolate;position:relative;background:#e8e3d7;aspect-ratio:2.45;width:100%;min-width:0}
+.section-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+main .cta{font:500 1rem/1.5 var(--sans);letter-spacing:.045em}
+main .note{font-size:.875rem;line-height:1.7}
+main .library .archive h2{font:600 clamp(1.23rem,1.62vw,1.56rem)/1.52 var(--serif);letter-spacing:.016em;text-wrap:pretty;margin:5px 0 0}
+.library .archive small{font-size:.875rem;letter-spacing:.055em}
+.library .archive .detail-body{max-width:45em}
+.library .archive .detail-body p{margin-top:0;margin-bottom:14px}
+.library .archive .detail-body b{font:600 1rem/1.6 var(--sans);margin:18px 0 6px}
+.library .archive .chain{font-size:.9375rem;letter-spacing:.02em}
+.archive .actions a{display:inline-flex;align-items:center;min-height:44px;line-height:1.5;font-size:.94rem}
+.library .archive details[open] summary h2{color:var(--gold)}
+@media(max-width:850px){
+ body:not(.index){--gap:26px;font-size:1rem}
+ body:not(.index) main{padding-block:26px 48px}
+ body:not(.index) footer{font-size:.8rem;letter-spacing:.01em}
+ main .opening{display:flex;flex-direction:column;align-items:stretch;gap:18px}
+ main .lead h1,.partner main h1{font-size:clamp(1.625rem,7vw,2.375rem);margin:10px 0;line-height:1.38}
+ main .lead p,main p{line-height:1.78}
+ main small,.lead small,.filter-head,.library .archive small{font-size:.8125rem}
+ .section-photo{aspect-ratio:2.55;max-height:210px}
+ .library .archive .detail-body p{font-size:1rem;letter-spacing:.006em}
+ main .library .archive h2{font-size:clamp(1.125rem,4.9vw,1.375rem);line-height:1.55;letter-spacing:.01em}
+ main .library .archive article:first-child{padding-top:0}
+ .library .archive summary:after{width:15px;height:15px;right:3px}
+ .archive .actions{gap:4px 18px}
+}
+@media(max-width:360px){
+ body:not(.index) footer{font-size:.75rem}
+ main .lead h1{font-size:1.55rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes photo-in{from{opacity:.74;transform:scale(1.025)}to{opacity:1;transform:none}}
+ .section-photo img{animation:photo-in 750ms var(--glide) both}
+}
+
+.partner main .headline h1,.partner main .duchi-intro h1{font-size:clamp(2rem,3.25vw,3rem);line-height:1.35}
+.partner main .team h2{font-size:clamp(1.55rem,2.3vw,2.25rem)}
+.partner main h3{font-size:clamp(1.18rem,1.5vw,1.4rem)}
+.partner main p{max-width:42em;letter-spacing:.012em}
+.partner .jump a,.partner .end a{display:inline-flex;align-items:center;min-height:44px}
+.partner .services>div{min-width:0}
+.partner main .roles{gap:clamp(22px,4vw,58px)}
+@media(max-width:850px){
+ .partner main .headline h1,.partner main .duchi-intro h1{font-size:clamp(1.5rem,7.1vw,2rem)}
+ .partner main .team{margin-top:30px;padding-top:24px}
+ .partner main .jump{gap:6px 20px}
+ .partner main .headline{gap:12px}
+ .partner main .services{gap:18px}
+ .partner main .end{gap:12px 18px}
+}
 </style></head><body class="about partner"><header><a class="logo" href="index.html" aria-label="半山会首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 144" width="550" height="144" role="img" aria-label="半山会 · BANSHAN CLUB" class="brand-mark">
   <g fill="currentColor">
     <path d="M2 128Q42 108 77 28Q112 113 160 128Z"/>
