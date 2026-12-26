@@ -36,7 +36,7 @@
     gallery.classList.remove('playing')
     gallery.classList.toggle('paused', paused)
     toggle.setAttribute('aria-label', paused ? '播放轮播' : '暂停轮播')
-    if (paused || document.hidden || !visible || reel.hidden) return
+    if (drag || paused || document.hidden || !visible || reel.hidden) return
     void reel.offsetWidth
     gallery.classList.add('playing')
     timer = setTimeout(() => show(active + 1), period)
@@ -89,18 +89,61 @@
     event.preventDefault()
     move(event.key === 'ArrowRight' ? 1 : -1)
   })
-  let start
-  gallery.addEventListener('touchstart', e => {
-    start = e.touches.length === 1 && !e.target.closest('button') ? e.touches[0] : null
-  }, {passive:true})
-  gallery.addEventListener('touchend', e => {
-    if (!start) return
-    const dx = e.changedTouches[0].clientX - start.clientX
-    const dy = e.changedTouches[0].clientY - start.clientY
-    start = null
-    if (Math.abs(dx) > 42 && Math.abs(dx) > 1.4 * Math.abs(dy)) move(dx < 0 ? 1 : -1)
-  }, {passive:true})
-  gallery.addEventListener('touchcancel', () => { start = null })
+  // Follow the finger by blending the two photographs, without moving the layout.
+  let drag
+  function finishDrag(commit=false) {
+    if (!drag) return
+    const {step,amount,preview} = drag
+    drag = null
+    if (preview) {
+      preview.style.removeProperty('opacity')
+      preview.style.removeProperty('z-index')
+      if (commit) {
+        gallery.style.setProperty('--blend',String(amount))
+      } else if (!reduced.matches && preview.animate) {
+        preview.animate([{opacity:amount,zIndex:2},{opacity:0,zIndex:2}],
+          {duration:300,easing:'ease-out'})
+      }
+    }
+    if(commit) move(step)
+    else schedule()
+  }
+  gallery.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary || e.button!==0 || e.target.closest('button') || reel.hidden)return
+    drag={x:e.clientX,y:e.clientY,id:e.pointerId,step:0,amount:0}
+    gallery.setPointerCapture(e.pointerId)
+    clearTimeout(timer)
+  })
+  gallery.addEventListener('pointermove',e=>{
+    if(!drag||e.pointerId!==drag.id)return
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+    if(!drag.step && (Math.abs(dx)<5 || Math.abs(dx)<1.4*Math.abs(dy)))return
+    if(!drag.step){sequence++;requested=active}
+    const step=dx<0?1:-1
+    const index=next(active+step)
+    if(drag.step!==step){
+      if(drag.preview)drag.preview.removeAttribute('style')
+      drag.preview=null
+      drag.step=step
+      load(index)
+    }
+    drag.amount=Math.min(1,Math.abs(dx)/gallery.clientWidth)
+    if(reduced.matches||!images[index].naturalWidth)return
+    drag.preview=frames[index]
+    drag.preview.classList.remove('previous')
+    drag.preview.style.zIndex=2
+    drag.preview.style.opacity=drag.amount
+  })
+  gallery.addEventListener('pointerup',e=>{
+    if(!drag||drag.id!==e.pointerId)return
+    finishDrag(drag.step!==0 && Math.abs(e.clientX-drag.x)>Math.min(48,gallery.clientWidth*.12))
+  })
+  for(const event of ['pointercancel','lostpointercapture']){
+    gallery.addEventListener(event,e=>{if(drag && drag.id===e.pointerId)finishDrag()})
+  }
+  gallery.addEventListener('animationend',e=>{
+    if(e.animationName==='dissolve')gallery.style.removeProperty('--blend')
+  })
   document.addEventListener('visibilitychange', schedule)
   window.addEventListener('pagehide', () => clearTimeout(timer))
   window.addEventListener('pageshow', schedule)
