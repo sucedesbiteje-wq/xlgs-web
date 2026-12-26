@@ -5,30 +5,47 @@
   const tabs = [...gallery.querySelectorAll('.ticks button')]
   const reel = gallery.querySelector('.reel')
   const toggle = gallery.querySelector('[data-toggle]')
+  const retry = gallery.querySelector('.retry')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const period = 7500
   let active = 0, requested = 0, timer, sequence = 0
   let paused = reduced.matches || Boolean(navigator.connection && navigator.connection.saveData)
   let visible = true
   const images = frames.map(frame => frame.querySelector('img'))
-  const loads = []
+  const pending = new Map()
   const next = i => (i + frames.length) % frames.length
+  const cached = image => image.complete && image.naturalWidth > 0
 
-  // Fetch the next photo after the current one is usable, keeping the cover visible on slow connections.
+  // Only share in-flight work. A failed request must be retryable on the next visit.
   function load(i) {
-    if (loads[i]) return loads[i]
     const image = images[i]
-    loads[i] = new Promise(resolve => {
-      const done = () => resolve(image.naturalWidth > 0)
-      image.onload = image.onerror = done
-      if (!image.hasAttribute('src')) {
-        const source = frames[i].querySelector('source')
-        source.srcset = source.dataset.srcset
-        image.src = image.dataset.src
+    if (cached(image)) return Promise.resolve(true)
+    if (pending.has(i)) return pending.get(i)
+    const source = frames[i].querySelector('source')
+    const request = new Promise(resolve => {
+      const done = () => {
+        clearTimeout(timeout)
+        image.removeEventListener('load', done)
+        image.removeEventListener('error', done)
+        resolve(cached(image))
       }
-      if (image.complete) done()
+      const timeout = setTimeout(done, 8500)
+      image.addEventListener('load', done)
+      image.addEventListener('error', done)
+      if (!image.hasAttribute('src')) {
+        if (source && source.dataset.srcset) source.srcset = source.dataset.srcset
+        image.src = image.dataset.src
+      } else if (image.complete) {
+        // Reassign the same URL so the browser retries the current picture candidate.
+        image.src = image.getAttribute('src')
+      }
+      if (cached(image)) done()
+    }).then(ready => {
+      pending.delete(i)
+      return ready
     })
-    return loads[i]
+    pending.set(i, request)
+    return request
   }
 
   function schedule() {
@@ -44,6 +61,10 @@
   }
 
   async function show(index, manual = false, direction = 1) {
+    if (!retry.hidden) {
+      retry.disabled = true
+      retry.textContent = '正在加载…'
+    }
     const token = ++sequence
     clearTimeout(timer)
     if (manual) {
@@ -68,13 +89,25 @@
       })
       gallery.querySelector('.count').textContent = String(active + 1).padStart(2, '0')
       if (manual) gallery.querySelector('.announcement').textContent = tabs[active].getAttribute('aria-label')
+      gallery.classList.remove('unavailable')
+      retry.hidden = true
       reel.hidden = false
       schedule()
       return
     }
+    requested = active
+    gallery.classList.remove('playing')
+    gallery.classList.add('unavailable')
+    retry.textContent = '重新加载图片'
+    retry.disabled = false
+    retry.hidden = false
     reel.hidden = true
+    if (!document.hidden && visible && navigator.onLine !== false) {
+      timer = setTimeout(() => show(active), 30000)
+    }
   }
 
+  retry.addEventListener('click', () => show(active))
   function move(step) { show(requested + step, true, step) }
   tabs.forEach((button, i) => button.addEventListener('click', () => show(i, true)))
   gallery.querySelector('[data-next]').addEventListener('click', () => move(1))
@@ -111,7 +144,7 @@
   gallery.addEventListener('pointerdown',e=>{
     if(!e.isPrimary || e.button!==0 || e.target.closest('button') || reel.hidden)return
     drag={x:e.clientX,y:e.clientY,id:e.pointerId,step:0,amount:0}
-    gallery.setPointerCapture(e.pointerId)
+    if (gallery.setPointerCapture) gallery.setPointerCapture(e.pointerId)
     clearTimeout(timer)
   })
   gallery.addEventListener('pointermove',e=>{
@@ -144,18 +177,39 @@
   gallery.addEventListener('animationend',e=>{
     if(e.animationName==='dissolve')gallery.style.removeProperty('--blend')
   })
-  document.addEventListener('visibilitychange', schedule)
-  window.addEventListener('pagehide', () => clearTimeout(timer))
-  window.addEventListener('pageshow', schedule)
+  function resume() {
+    if (document.hidden || !visible) {
+      clearTimeout(timer)
+      gallery.classList.remove('playing')
+      return
+    }
+    if (reel.hidden || !cached(images[active])) show(active)
+    else schedule()
+  }
+  window.addEventListener('online', resume)
+  document.addEventListener('visibilitychange', resume)
+  window.addEventListener('pagehide', () => {
+    sequence++
+    requested = active
+    if (drag) finishDrag()
+    clearTimeout(timer)
+  })
+  window.addEventListener('pageshow', e => { if (e.persisted) resume() })
   if (reduced.addEventListener) reduced.addEventListener('change', e => {
     if (e.matches) { paused = true; schedule() }
   })
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
+      if (visible === entry.isIntersecting) return
       visible = entry.isIntersecting
-      schedule()
+      resume()
     }).observe(gallery)
   }
   gallery.style.setProperty('--period', period + 'ms')
+  images.forEach((image,i) => {
+    image.addEventListener('load', () => {
+      if (reel.hidden && !pending.size && !document.hidden && visible) show(i)
+    })
+  })
   show(0)
 })()
